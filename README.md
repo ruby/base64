@@ -36,6 +36,25 @@ plain = Base64.decode64(enc)
 The purpose of using base64 to encode data is that it translates any
 binary data into purely printable characters.
 
+## API documentation
+
+The [Ruby 3.4 Base64 reference](https://ruby-doc.org/3.4/gems/base64/Base64.html)
+documents base64 0.2.0. Check which version your Ruby loads:
+
+```sh
+ruby -rbase64 -e 'puts Gem.loaded_specs.fetch("base64").version'
+```
+
+With RDoc installed, you can generate HTML from the gem your Ruby loads:
+
+```sh
+base64_source=$(ruby -rbase64 -e 'puts Base64.method(:encode64).source_location.first')
+rdoc --op base64-doc "$base64_source"
+```
+
+Open `base64-doc/Base64.html`. If your application uses Bundler, run the
+`ruby` commands with `bundle exec ruby` to use the version in its bundle.
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
